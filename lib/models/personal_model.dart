@@ -15,7 +15,6 @@ class PersonalModel {
     required this.salario,
   });
 
-  // Convertir objeto a JSON para enviar a Firebase
   Map<String, dynamic> toJson() {
     return {
       "nombre": nombre,
@@ -25,15 +24,17 @@ class PersonalModel {
     };
   }
 
-  // Crear objeto desde un documento de Firebase
   factory PersonalModel.fromFirestore(DocumentSnapshot doc) {
+    // Usamos 'as Map?' para evitar errores si el documento está vacío
     Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
+    
     return PersonalModel(
       id: doc.id,
-      nombre: data['nombre'] ?? '',
-      fechaNacimiento: data['fechaNacimiento'] ?? '',
-      puesto: data['puesto'] ?? '',
-      salario: data['salario'] ?? '',
+      // Usamos el operador ?? '' para que si el campo no existe, no rompa la app
+      nombre: data['nombre'] ?? 'Sin nombre',
+      fechaNacimiento: data['fechaNacimiento'] ?? 'N/A',
+      puesto: data['puesto'] ?? 'Sin puesto',
+      salario: data['salario']?.toString() ?? '0',
     );
   }
 }
